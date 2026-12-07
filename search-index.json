@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /search-index.json
+search: false
+---
+[
+  {%- assign searchable = site.posts | where_exp: "item", "item.hidden != true" | where_exp: "item", "item.search != false" -%}
+  {%- for post in searchable -%}
+  {
+    "title": {{ post.title | markdownify | strip_html | strip | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "categories": {{ post.categories | jsonify }},
+    "tags": {{ post.tags | jsonify }},
+    "description": {{ post.description | default: post.excerpt | strip_html | strip | jsonify }},
+    "body": {{ post.content | strip_html | normalize_whitespace | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]

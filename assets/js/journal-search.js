@@ -4,6 +4,8 @@
   const form = document.getElementById("journal-search-form");
   const status = document.getElementById("journal-search-status");
   if (!input || !form || !status) return;
+  const initialQuery = new URLSearchParams(window.location.search).get("q");
+  if (initialQuery) input.value = initialQuery;
   const normalize = (value) => value.normalize("NFKC").toLowerCase();
   const entries = Array.from(document.querySelectorAll("#journal-search-results [data-search]"))
     .map((element) => ({ element, text: normalize(element.dataset.search || "") }));

@@ -1,0 +1,18 @@
+<div class="journal-global-search" id="global-search" data-index="{{ '/search-index.json' | relative_url }}" data-search-page="{{ '/search/' | relative_url }}">
+  <button class="journal-search-mobile" id="global-search-toggle" type="button" aria-label="Search articles" aria-expanded="false" aria-controls="global-search-form">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg>
+  </button>
+  <form class="journal-global-form" id="global-search-form" action="{{ '/search/' | relative_url }}" method="get" role="search">
+    <svg class="journal-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg>
+    <label class="visually-hidden" for="global-search-input">Search articles</label>
+    <input id="global-search-input" type="search" name="q" placeholder="Search articles" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="global-search-list">
+    <button id="global-search-clear" type="button" class="journal-search-clear" aria-label="Clear search" hidden>×</button>
+    <kbd class="journal-search-shortcut" id="global-search-shortcut" aria-hidden="true">Ctrl K</kbd>
+  </form>
+  <div class="journal-search-dropdown" id="global-search-dropdown" hidden>
+    <p class="journal-search-status" id="global-search-status" role="status" aria-live="polite"></p>
+    <ul id="global-search-list" role="listbox" aria-label="Search results"></ul>
+    <a class="journal-search-more" id="global-search-more" href="{{ '/search/' | relative_url }}" hidden>View all results <span aria-hidden="true">›</span></a>
+  </div>
+  <noscript><a class="journal-search-fallback" href="{{ '/search/' | relative_url }}">Search</a></noscript>
+</div>
