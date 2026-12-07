@@ -21,4 +21,15 @@ layout: archive
   {% include paginator.html %}
 {% else %}
   <p class="journal-empty">아직 게시된 글이 없습니다.</p>
+  <section class="journal-start" aria-labelledby="journal-start-title">
+    <h3 id="journal-start-title">Explore research topics</h3>
+    <div class="journal-topic-grid">
+      {% for topic in site.data.topics %}
+        <a class="journal-topic-link" href="{{ '/topics/' | relative_url }}#{{ topic.id }}">
+          <span><strong>{{ topic.title | escape }}</strong><small>{{ topic.description | escape }}</small></span>
+          <span class="journal-topic-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
 {% endif %}
