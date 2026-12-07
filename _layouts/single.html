@@ -9,7 +9,7 @@ layout: default
           {% for category in page.categories %}
             {% assign slug = category | slugify %}
             {% assign topic = site.data.topics | where: "id", slug | first %}
-            {% if topic %}<a href="{{ '/topics/' | relative_url }}#{{ slug }}">{{ topic.title | escape }}</a>{% else %}{{ category | escape }}{% endif %}
+            {% if topic %}<a href="{{ '/topics/' | append: slug | append: '/' | relative_url }}">{{ topic.title | escape }}</a>{% else %}{{ category | escape }}{% endif %}
             {% unless forloop.last %} / {% endunless %}
           {% endfor %}
         </p>

@@ -198,4 +198,23 @@ body { background: var(--journal-surface); font-family: -apple-system, BlinkMacS
   .journal-topic-section { padding: 1rem; }
   .journal-article { margin-top: 1.2rem; }
 }
+
+/* Consistent navigation across home and individual topic views. */
+.journal-topic-nav { padding: .35rem; }
+.journal-topic-nav .journal-topic-link {
+  padding: .75rem .9rem; border: 0; border-radius: 8px;
+  margin: .1rem 0; min-height: 44px;
+}
+.journal-topic-nav .journal-topic-link:hover { background: #f5f5f7; }
+.journal-topic-nav .journal-topic-link.is-current {
+  background: #eaf2fc; color: #005bb9; font-weight: 600;
+}
+.journal-topic-nav .journal-topic-link:focus-visible { outline-offset: -2px; }
+.journal-topic-nav .journal-topic-link:last-child { border-top: 1px solid var(--journal-border); margin-top: .35rem; }
+@media (max-width: 760px) {
+  .journal-topic-view .journal-home-sidebar { grid-row: 1; }
+  .journal-topic-view .journal-topic-nav { display: flex; flex-wrap: wrap; gap: .2rem; }
+  .journal-topic-view .journal-topic-nav .journal-topic-link { margin: 0; border: 0; min-height: 40px; font-size: .85rem; padding: .55rem .7rem; }
+  .journal-topic-view .journal-topic-arrow { display: none; }
+}
 </style>

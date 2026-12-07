@@ -1,0 +1,21 @@
+<aside class="journal-home-sidebar" aria-labelledby="topics-title">
+  <header class="journal-list-heading">
+    <h2 id="topics-title">Topics</h2>
+  </header>
+  <nav class="journal-panel journal-topic-nav" aria-label="Topics">
+    <a class="journal-topic-link{% if page.url == '/topics/' %} is-current{% endif %}" href="{{ '/topics/' | relative_url }}"{% if page.url == '/topics/' %} aria-current="page"{% endif %}>
+      <span>All topics</span>
+      <span class="journal-topic-arrow" aria-hidden="true">›</span>
+    </a>
+    {% for nav_topic in site.data.topics %}
+      <a class="journal-topic-link{% if page.topic_id == nav_topic.id %} is-current{% endif %}" href="{{ '/topics/' | append: nav_topic.id | append: '/' | relative_url }}"{% if page.topic_id == nav_topic.id %} aria-current="page"{% endif %}>
+        <span>{{ nav_topic.title | escape }}</span>
+        <span class="journal-topic-arrow" aria-hidden="true">›</span>
+      </a>
+    {% endfor %}
+    <a class="journal-topic-link" href="{{ '/tags/' | relative_url }}">
+      <span>Tags</span>
+      <span class="journal-topic-arrow" aria-hidden="true">›</span>
+    </a>
+  </nav>
+</aside>

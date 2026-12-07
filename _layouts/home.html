@@ -25,17 +25,5 @@ layout: archive
     </div>
     {% include paginator.html %}
   </section>
-  <aside class="journal-home-sidebar" aria-labelledby="topics-title">
-    <header class="journal-list-heading">
-      <h2 id="topics-title">Topics</h2>
-    </header>
-    <div class="journal-panel">
-      {% for topic in site.data.topics %}
-        <a class="journal-topic-link" href="{{ '/topics/' | relative_url }}#{{ topic.id }}">
-          <span>{{ topic.title | escape }}</span>
-          <span class="journal-topic-arrow" aria-hidden="true">›</span>
-        </a>
-      {% endfor %}
-    </div>
-  </aside>
+  {% include journal-topic-nav.html %}
 </div>

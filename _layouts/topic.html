@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<main id="main" class="journal-index">
+  <div class="journal-home-grid journal-topic-view">
+    <section class="journal-home-main" aria-labelledby="topic-heading">
+      <header class="journal-list-heading">
+        <h1 id="topic-heading">{{ page.title | escape }}</h1>
+      </header>
+      <div class="journal-panel journal-recent">
+        {% assign visible_posts = site.posts | where_exp: "item", "item.hidden != true" %}
+        {% assign matched_count = 0 %}
+        {% for post in visible_posts %}
+          {% assign matches_topic = false %}
+          {% unless page.topic_id %}
+            {% assign matches_topic = true %}
+          {% else %}
+            {% for category in post.categories %}
+              {% assign category_id = category | slugify %}
+              {% if category_id == page.topic_id %}
+                {% assign matches_topic = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endunless %}
+          {% if matches_topic %}
+            {% assign matched_count = matched_count | plus: 1 %}
+            {% include journal-entry.html %}
+          {% endif %}
+        {% endfor %}
+        {% if matched_count == 0 %}
+          <p class="journal-empty">No articles yet.</p>
+        {% endif %}
+      </div>
+    </section>
+    {% include journal-topic-nav.html %}
+  </div>
+</main>
+{{ content }}
