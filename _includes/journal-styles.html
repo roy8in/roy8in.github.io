@@ -217,4 +217,14 @@ body { background: var(--journal-surface); font-family: -apple-system, BlinkMacS
   .journal-topic-view .journal-topic-nav .journal-topic-link { margin: 0; border: 0; min-height: 40px; font-size: .85rem; padding: .55rem .7rem; }
   .journal-topic-view .journal-topic-arrow { display: none; }
 }
+
+/* Keep shared chrome visible during full-page navigation. */
+.masthead, .page__footer, #main.journal-index, #main.journal-reading {
+  -webkit-animation: none;
+  animation: none;
+  -webkit-animation-delay: 0s;
+  animation-delay: 0s;
+  opacity: 1;
+}
+html { scrollbar-gutter: stable; }
 </style>
