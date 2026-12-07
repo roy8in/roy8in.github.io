@@ -15,7 +15,7 @@
       element.hidden = !match;
       if (match) count += 1;
     });
-    status.textContent = count ? count + "개의 글" : "검색 결과가 없습니다.";
+    status.textContent = count ? count + (count === 1 ? " article" : " articles") : "No articles found.";
   };
   input.addEventListener("input", filter);
   form.addEventListener("submit", (event) => {

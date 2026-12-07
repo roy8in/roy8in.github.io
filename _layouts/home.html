@@ -8,28 +8,34 @@ layout: archive
   {% assign posts = site.posts %}
 {% endif %}
 {% assign posts = posts | where_exp: "item", "item.hidden != true" %}
-<div class="journal-list-heading">
-  <h2>Recent articles</h2>
-  <a href="{{ '/archive/' | relative_url }}">All articles &rarr;</a>
-</div>
-{% if posts.size > 0 %}
-  <div class="journal-list">
-    {% for post in posts %}
-      {% include journal-entry.html %}
-    {% endfor %}
-  </div>
-  {% include paginator.html %}
-{% else %}
-  <p class="journal-empty">아직 게시된 글이 없습니다.</p>
-  <section class="journal-start" aria-labelledby="journal-start-title">
-    <h3 id="journal-start-title">Explore research topics</h3>
-    <div class="journal-topic-grid">
+<div class="journal-home-grid">
+  <section class="journal-home-main" aria-labelledby="recent-title">
+    <header class="journal-list-heading">
+      <h1 id="recent-title">Recent articles</h1>
+      {% if posts.size > 0 %}<a href="{{ '/archive/' | relative_url }}">View all <span aria-hidden="true">›</span></a>{% endif %}
+    </header>
+    <div class="journal-panel journal-recent">
+      {% if posts.size > 0 %}
+        {% for post in posts %}
+          {% include journal-entry.html %}
+        {% endfor %}
+      {% else %}
+        <p class="journal-empty">No articles yet.</p>
+      {% endif %}
+    </div>
+    {% include paginator.html %}
+  </section>
+  <aside class="journal-home-sidebar" aria-labelledby="topics-title">
+    <header class="journal-list-heading">
+      <h2 id="topics-title">Topics</h2>
+    </header>
+    <div class="journal-panel">
       {% for topic in site.data.topics %}
         <a class="journal-topic-link" href="{{ '/topics/' | relative_url }}#{{ topic.id }}">
-          <span><strong>{{ topic.title | escape }}</strong><small>{{ topic.description | escape }}</small></span>
-          <span class="journal-topic-arrow" aria-hidden="true">&rarr;</span>
+          <span>{{ topic.title | escape }}</span>
+          <span class="journal-topic-arrow" aria-hidden="true">›</span>
         </a>
       {% endfor %}
     </div>
-  </section>
-{% endif %}
+  </aside>
+</div>

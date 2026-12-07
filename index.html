@@ -3,14 +3,3 @@ layout: home
 author_profile: false
 title: ""
 ---
-<section class="journal-intro" aria-labelledby="journal-title">
-  <p class="journal-eyebrow">Personal Research Journal</p>
-  <h1 id="journal-title">Notes on Economics &amp; Markets</h1>
-  <p>글로벌 매크로, 자산배분, 금융수학과 금융의 역사에 관한 연구 노트.</p>
-</section>
-<nav class="journal-topics" aria-label="Research topics">
-  <a class="journal-all" href="{{ '/' | relative_url }}" aria-current="page">All</a>
-  {% for topic in site.data.topics %}
-    <a href="{{ '/topics/' | relative_url }}#{{ topic.id }}">{{ topic.title }}</a>
-  {% endfor %}
-</nav>

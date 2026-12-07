@@ -1,7 +1,7 @@
 ---
 layout: archive
 title: Archive
-description: 발행 연도별 전체 연구 노트.
+description: Articles by year.
 permalink: /archive/
 ---
 {% assign visible_posts = site.posts | where_exp: "item", "item.hidden != true" %}
@@ -14,5 +14,5 @@ permalink: /archive/
     {% endfor %}
   </section>
 {% else %}
-  <p class="journal-empty">아직 게시된 글이 없습니다.</p>
+  <p class="journal-empty">No articles yet.</p>
 {% endfor %}

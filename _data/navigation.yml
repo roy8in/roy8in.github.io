@@ -1,6 +1,4 @@
 main:
-  - title: Home
-    url: /
   - title: Topics
     url: /topics/
   - title: Archive

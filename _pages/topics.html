@@ -1,7 +1,7 @@
 ---
 layout: archive
 title: Topics
-description: 주제별 연구 노트.
+description: Articles by topic.
 permalink: /topics/
 ---
 <nav class="journal-topics" aria-label="Topics">
@@ -27,7 +27,7 @@ permalink: /topics/
         {% include journal-entry.html %}
       {% endif %}
     {% endfor %}
-    {% if count == 0 %}<p class="journal-empty">아직 게시된 글이 없습니다.</p>{% endif %}
+    {% if count == 0 %}<p class="journal-empty">No articles yet.</p>{% endif %}
   </section>
 {% endfor %}
 <section class="journal-topic-section">
@@ -45,5 +45,5 @@ permalink: /topics/
       {% include journal-entry.html %}
     {% endunless %}
   {% endfor %}
-  {% if other_count == 0 %}<p class="journal-empty">아직 게시된 글이 없습니다.</p>{% endif %}
+  {% if other_count == 0 %}<p class="journal-empty">No articles yet.</p>{% endif %}
 </section>

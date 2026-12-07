@@ -1,15 +1,15 @@
 ---
 layout: archive
 title: Search
-description: 제목, 본문, 카테고리 및 태그에서 검색합니다.
+description: Search articles.
 permalink: /search/
 ---
 <form class="journal-search-form" role="search" id="journal-search-form">
-  <label for="journal-search-input">검색어</label>
-  <input id="journal-search-input" type="search" placeholder="예: 인플레이션, duration, PCA" autocomplete="off">
+  <label for="journal-search-input">Search articles</label>
+  <input id="journal-search-input" type="search" placeholder="Search by title, topic, or keyword" autocomplete="off">
 </form>
 <p id="journal-search-status" role="status" aria-live="polite"></p>
-<noscript><p>검색 필터를 사용하려면 JavaScript가 필요합니다.</p></noscript>
+<noscript><p>Enable JavaScript to search.</p></noscript>
 <div id="journal-search-results">
   {% assign visible_posts = site.posts | where_exp: "item", "item.hidden != true" %}
   {% for post in visible_posts %}

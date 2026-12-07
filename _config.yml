@@ -3,12 +3,12 @@ remote_theme: "mmistakes/minimal-mistakes@4.24.0"
 minimal_mistakes_skin    : "default"
 
 # Site Settings
-locale                   : "ko-KR"
+locale                   : "en-US"
 title                    : "Roy's Blog"
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Roy8in"
-description              : "글로벌 매크로, 자산배분, 금융수학 및 금융사에 관한 개인 연구 노트."
+description              : "Research notes on economics, markets, and quantitative finance."
 url                      : "https://roy8in.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "roy8in/roy8in.github.io"
