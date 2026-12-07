@@ -1,24 +1,24 @@
 ---
 layout: archive
 ---
-
 {{ content }}
-
-{% if posts.size > 0 %}
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
-
 {% if paginator %}
   {% assign posts = paginator.posts %}
 {% else %}
   {% assign posts = site.posts %}
 {% endif %}
-
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% for post in posts %}
-    {% include archive-single.html type=entries_layout %}
-  {% endfor %}
+{% assign posts = posts | where_exp: "item", "item.hidden != true" %}
+<div class="journal-list-heading">
+  <h2>Recent articles</h2>
+  <a href="{{ '/archive/' | relative_url }}">All articles &rarr;</a>
 </div>
-
-{% include paginator.html %}
+{% if posts.size > 0 %}
+  <div class="journal-list">
+    {% for post in posts %}
+      {% include journal-entry.html %}
+    {% endfor %}
+  </div>
+  {% include paginator.html %}
+{% else %}
+  <p class="journal-empty">아직 게시된 글이 없습니다.</p>
 {% endif %}

@@ -1,12 +1,16 @@
 ---
 layout: home
-author_profile: true
+author_profile: false
+title: ""
 ---
-
-<div class="briefing-hero">
-  <p class="briefing-hero__kicker">Research Notes</p>
-  <h1 class="briefing-hero__title">경제와 금융시장에 관한 기록</h1>
-  <p class="briefing-hero__desc">
-    글로벌 매크로, 자산배분, 금융공학과 금융의 역사에 관한 연구 노트를 정리합니다.
-  </p>
-</div>
+<section class="journal-intro" aria-labelledby="journal-title">
+  <p class="journal-eyebrow">Personal Research Journal</p>
+  <h1 id="journal-title">Notes on Economics<br class="journal-break"> &amp; Markets</h1>
+  <p>글로벌 매크로, 자산배분, 금융수학과 금융의 역사에 관한 연구 노트.</p>
+</section>
+<nav class="journal-topics" aria-label="Research topics">
+  <a class="journal-all" href="{{ '/' | relative_url }}" aria-current="page">All</a>
+  {% for topic in site.data.topics %}
+    <a href="{{ '/topics/' | relative_url }}#{{ topic.id }}">{{ topic.title }}</a>
+  {% endfor %}
+</nav>

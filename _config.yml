@@ -8,15 +8,16 @@ title                    : "Roy's Blog"
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Roy8in"
-description              : #
-url                      : #
+description              : "글로벌 매크로, 자산배분, 금융수학 및 금융사에 관한 개인 연구 노트."
+url                      : "https://roy8in.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : # 
+repository               : "roy8in/roy8in.github.io"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
 masthead_title           : # 
 breadcrumbs              : true # true, false (default)
-words_per_minute         : 50
+date_format              : "%Y.%m.%d"
+words_per_minute         : 200
 reCaptcha:
   siteKey                :
   secret                 :
@@ -60,17 +61,13 @@ social:
 
 # Analytics
 analytics:
-  provider               : "google" # false (default), "google", "google-universal", "google-gtag", "custom"
-  google:
-    tracking_id          : "UA-180092851-1"
-    anonymize_ip         : false # true, false (default)
-
+  provider: false
 
 # Site Author
 author:
   name             : "Roy"
-  avatar           : # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
-  bio              : # 
+  avatar           : "/assets/profile_image/profile_image.png"
+  bio              : "Personal research notes on economics and markets."
   # location         : "Jeonju, South Korea"
 
   links:
@@ -232,8 +229,10 @@ defaults:
     values:
       layout: single      
       math: true
-      author_profile: true
-      read_time: true
+      author_profile: false
+      read_time: false
       comments: true
       share: true
       related: true
+      toc: true
+      toc_sticky: true

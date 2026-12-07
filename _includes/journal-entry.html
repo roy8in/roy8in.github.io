@@ -1,0 +1,14 @@
+<article class="journal-entry">
+  <div class="journal-entry-meta">
+    {% if post.categories.size > 0 %}
+      {% assign category = post.categories | first | slugify %}
+      {% assign topic = site.data.topics | where: "id", category | first %}
+      <span>{{ topic.title | default: post.categories.first | escape }}</span>
+      <span aria-hidden="true">·</span>
+    {% endif %}
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+  </div>
+  <h3><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | strip_html | escape }}</a></h3>
+  {% assign summary = post.description | default: post.excerpt | strip_html | strip_newlines | strip | truncate: 220 %}
+  {% if summary != "" %}<p>{{ summary | escape }}</p>{% endif %}
+</article>

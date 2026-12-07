@@ -1,0 +1,49 @@
+---
+layout: archive
+title: Topics
+description: 주제별 연구 노트.
+permalink: /topics/
+---
+<nav class="journal-topics" aria-label="Topics">
+  {% for topic in site.data.topics %}
+    <a href="#{{ topic.id }}">{{ topic.title }}</a>
+  {% endfor %}
+  <a href="{{ '/tags/' | relative_url }}">All tags</a>
+</nav>
+{% assign visible_posts = site.posts | where_exp: "item", "item.hidden != true" %}
+{% for topic in site.data.topics %}
+  <section class="journal-topic-section" id="{{ topic.id }}">
+    <h2>{{ topic.title }}</h2>
+    <p class="journal-topic-description">{{ topic.description }}</p>
+    {% assign count = 0 %}
+    {% for post in visible_posts %}
+      {% assign matched = false %}
+      {% for category in post.categories %}
+        {% assign slug = category | slugify %}
+        {% if slug == topic.id %}{% assign matched = true %}{% endif %}
+      {% endfor %}
+      {% if matched %}
+        {% assign count = count | plus: 1 %}
+        {% include journal-entry.html %}
+      {% endif %}
+    {% endfor %}
+    {% if count == 0 %}<p class="journal-empty">아직 게시된 글이 없습니다.</p>{% endif %}
+  </section>
+{% endfor %}
+<section class="journal-topic-section">
+  <h2>Other notes</h2>
+  {% assign other_count = 0 %}
+  {% for post in visible_posts %}
+    {% assign matched = false %}
+    {% for category in post.categories %}
+      {% assign slug = category | slugify %}
+      {% assign topic = site.data.topics | where: "id", slug | first %}
+      {% if topic %}{% assign matched = true %}{% endif %}
+    {% endfor %}
+    {% unless matched %}
+      {% assign other_count = other_count | plus: 1 %}
+      {% include journal-entry.html %}
+    {% endunless %}
+  {% endfor %}
+  {% if other_count == 0 %}<p class="journal-empty">아직 게시된 글이 없습니다.</p>{% endif %}
+</section>

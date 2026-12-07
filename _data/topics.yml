@@ -1,0 +1,15 @@
+- id: macro
+  title: Macro
+  description: 경기, 인플레이션, 통화정책
+- id: asset-allocation
+  title: Asset Allocation
+  description: 자산배분, 투자전략, 시장 분석
+- id: quantitative
+  title: Quantitative
+  description: 금융수학, 통계, 파생상품
+- id: financial-history
+  title: Financial History
+  description: 금융위기, 경제사, 시장의 역사
+- id: reading-notes
+  title: Reading Notes
+  description: 서적, 논문, 연구자료
