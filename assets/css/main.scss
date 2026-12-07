@@ -93,7 +93,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .journal-prose h3 { margin-top: 1.8em; font-size: 1.2em; }
 .journal-prose a { text-underline-offset: 3px; }
 .journal-prose img, .journal-header-image { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
-.journal-header-image { max-width: min(100%, 800px); }
+.journal-header-image { width: auto; max-width: 100%; }
+@media (min-width: 850px) {
+  .journal-header-image { max-width: 800px; }
+}
 .journal-prose figure { display: block; margin: 1.75rem 0; }
 .journal-prose figcaption { font-size: .85rem; color: var(--journal-muted); text-align: left; }
 .journal-prose blockquote { margin: 1.5rem 0; padding: .35rem 1.1rem; border-left: 3px solid var(--journal-accent); background: var(--journal-surface); color: var(--journal-muted); font-style: normal; }
